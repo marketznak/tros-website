@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tros.run/sitemap.xml

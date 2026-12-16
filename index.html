@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f5">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#f7f7f5">
+  <title data-ru="tros - сетевой клиент для Windows x64">tros - network client for Windows x64</title>
+  <meta name="description" content="An open-source local network client for Windows x64. Route traffic through your own servers, encrypt connections and prevent leaks." data-ru="Локальный сетевой клиент с открытым исходным кодом для Windows x64. Настройте маршруты через свои серверы, шифрование трафика и защиту от утечек.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tros.run/">
+  <meta property="og:title" content="tros - network client for Windows x64" data-ru="tros - сетевой клиент для Windows x64">
+  <meta property="og:description" content="An open-source local network client for Windows x64. Route traffic through your own servers, encrypt connections and prevent leaks." data-ru="Локальный сетевой клиент с открытым исходным кодом для Windows x64. Настройте маршруты через свои серверы, шифрование трафика и защиту от утечек.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="tros - network client for Windows x64" data-ru="tros - сетевой клиент для Windows x64">
+  <meta name="twitter:description" content="An open-source local network client for Windows x64. Route traffic through your own servers, encrypt connections and prevent leaks." data-ru="Локальный сетевой клиент с открытым исходным кодом для Windows x64. Настройте маршруты через свои серверы, шифрование трафика и защиту от утечек.">
+  <link rel="canonical" href="https://tros.run/">
+  <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://tros.run/#software",
+        "name": "tros",
+        "url": "https://tros.run/",
+        "description": "A free, open-source network client for Windows x64. Route traffic through your own servers, encrypt connections and prevent leaks.",
+        "operatingSystem": "Windows x64",
+        "applicationCategory": "UtilitiesApplication",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://tros.run/#website",
+        "url": "https://tros.run/",
+        "name": "tros",
+        "inLanguage": "en",
+        "about": { "@id": "https://tros.run/#software" }
+      }
+    ]
+  }
+  </script>
+  <script>
+    // Keep English in the source while localizing the head before first paint.
+    (() => {
+      let lang;
+      try { lang = localStorage.getItem('tros-language'); } catch { /* Storage may be disabled. */ }
+      if (lang !== 'ru' && lang !== 'en') {
+        const preferred = navigator.languages?.[0] || navigator.language || '';
+        lang = /^ru/i.test(preferred) ? 'ru' : 'en';
+      }
+      document.documentElement.lang = lang;
+      if (lang === 'ru') {
+        for (const el of document.head.querySelectorAll('[data-ru]')) {
+          const field = el.tagName === 'META' ? 'content' : 'textContent';
+          el.dataset.original = el[field];
+          el[field] = el.dataset.ru;
+        }
+      }
+    })();
+
+    if (location.protocol !== 'file:') {
+      for (const subset of ['latin', 'cyrillic']) {
+        const font = document.createElement('link');
+        font.rel = 'preload';
+        font.as = 'font';
+        font.crossOrigin = 'anonymous';
+        font.href = './assets/fonts/inter-' + subset + '.woff2';
+        document.head.append(font);
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="./assets/style.css">
+  <script defer src="./assets/site.js"></script>
+  <script defer src="./assets/knot.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Compact line icons adapted from Lucide. See assets/licenses/lucide.txt. -->
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m7-7-7 7-7-7"/></symbol>
+      <symbol id="i-pc" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+      <symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
+      <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v10M18.4 6.6a9 9 0 1 1-12.77.04"/></symbol>
+      <symbol id="windows" viewBox="0 0 20 20"><path fill="currentColor" d="M0 0h9.2v9.2H0zm10.8 0H20v9.2h-9.2zM0 10.8h9.2V20H0zm10.8 0H20V20h-9.2z"/></symbol>
+      <symbol id="sing" viewBox="0 0 40 40"><path fill="currentColor" d="m20 1 17 9.5-17 9.4-17-9.4L20 1ZM3 14.2l15.3 8.5v16L3 30.1V14.2Zm34 0L21.7 22.7v16L37 30.1V14.2Z"/></symbol>
+      <symbol id="xray" viewBox="0 0 40 40"><path fill="currentColor" d="M1 3h10.5L39 37H28.5zM27.8 3H38L25.5 18.3l-5-6.2zM14.4 21.7l5.1 6.2-7.4 9.1H2z"/></symbol>
+      <symbol id="mihomo" viewBox="0 0 40 40"><path fill="currentColor" fill-rule="evenodd" d="M3 5.5q0-2 1.8-1l9.1 5a26 26 0 0 1 12.2 0l9.1-5q1.8-1 1.8 1V19c2.4 10-4.1 17.5-17 17.5S.6 29 3 19V5.5Zm7.1 13.8q-.9 6.2 5.3 6l1-3.1-6.3-2.9Zm19.8 0q.9 6.2-5.3 6l-1-3.1 6.3-2.9ZM17 28l3 2.4 3-2.4z"/></symbol>
+      <symbol id="amnezia" viewBox="0 0 40 40"><path fill="currentColor" d="M0 36 16.4 4h7.2L40 36h-9L20 14.5 9 36zM13.5 36 20 23.2 26.5 36z"/></symbol>
+    </defs>
+  </svg>
+  <a class="skip" href="#main" data-ru="К содержанию">Skip to content</a>
+  <header class="header shell">
+    <a class="brand" href="#top" aria-label="tros"><img src="./assets/mark.svg" width="40" height="40" alt="">tros</a>
+    <nav id="navigation" aria-label="Sections" data-ru="Разделы">
+      <a href="#auto-core" data-ru="Как работает">How it works</a>
+      <a href="#security" data-ru="Безопасность">Security</a>
+      <a href="#features" data-ru="Возможности">Features</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <div class="languages" role="group" aria-label="Language" data-ru="Язык">
+        <button type="button" lang="ru" data-language="ru" aria-label="Русский" aria-pressed="false">RU</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" lang="en" data-language="en" aria-label="English" aria-pressed="true">EN</button>
+      </div>
+      <a class="github" href="https://github.com/tros-run/tros/releases" target="_blank" rel="noopener noreferrer">
+        GitHub
+      </a>
+      <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu" data-ru="Меню">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20m-20 8h20"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero shell" aria-labelledby="headline">
+      <div class="intro">
+        <h1 id="headline"><span data-ru="Туннели и маршруты">Tunnels and routes</span><br><span data-ru="в одном окне">in one window</span></h1>
+        <p data-ru="tros - сетевой клиент для Windows x64. Настройте маршруты через свои серверы, шифрование трафика и защиту от утечек.">tros is a network client for Windows x64. Route traffic through your own servers, encrypt connections and prevent leaks.</p>
+        <div class="hero-actions">
+          <a class="button download" href="https://github.com/tros-run/tros/releases/latest" aria-label="Download for Windows x64" data-ru="Скачать для Windows x64">
+            <svg class="os" aria-hidden="true"><use href="#windows"/></svg><span data-ru="Скачать для Windows">Download for Windows</span>
+          </a>
+          <a class="how" href="#auto-core" aria-label="How it works" data-ru="Как это работает"><span data-ru="Как это работает">How it works</span><span class="short" data-ru="Подробнее">Explore</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+        </div>
+      </div>
+      <figure class="model">
+        <canvas id="knot" data-frozen width="640" height="640" role="img" aria-label="A three-dimensional knot tied in braided orange rope" data-ru="Объёмный узел из плетёного оранжевого троса"></canvas>
+      </figure>
+    </section>
+
+    <nav class="engines shell" aria-label="Network cores" data-ru="Сетевые ядра">
+      <a href="#auto-core" data-core="sing"><svg aria-hidden="true"><use href="#sing"/></svg>sing-box</a>
+      <a href="#auto-core" data-core="xray"><svg aria-hidden="true"><use href="#xray"/></svg>Xray-core</a>
+      <a href="#auto-core" data-core="mihomo"><svg aria-hidden="true"><use href="#mihomo"/></svg>Mihomo</a>
+      <a href="#auto-core" data-core="amnezia"><svg aria-hidden="true"><use href="#amnezia"/></svg>AmneziaWG</a>
+    </nav>
+
+    <div class="tour shell">
+      <section class="chapter" aria-labelledby="title-core">
+        <div class="story" id="auto-core">
+          <p class="eyebrow mono"><span>01</span> Auto-Core</p>
+          <h2 id="title-core" data-ru="Как tros выбирает ядро">How tros selects a core</h2>
+          <p data-ru="Загрузите конфигурацию своего сервера из файла, по ссылке или через QR-код. Auto-Core проверит протокол и настройки маршрутизации в профиле.">Import your server configuration from a file, link or QR code. Auto-Core reads the protocol and routing settings in your profile.</p>
+          <p data-ru="Для XHTTP и REALITY клиент запускает Xray-core, для Hysteria2, TUIC и WireGuard - sing-box. За балансировку Spread отвечает Mihomo. Для AmneziaWG используется нативный драйвер.">For XHTTP and REALITY, tros starts Xray-core. For Hysteria2, TUIC and WireGuard, it starts sing-box. Mihomo handles Spread load balancing, and AmneziaWG uses its native driver.</p>
+          <p class="aside" data-ru="При ошибке подключения Auto-Core делает одну попытку с резервным ядром.">If the connection fails, Auto-Core automatically tries a backup core once.</p>
+        </div>
+        <div class="screen" data-scene="0">
+          <div class="window-head"><span class="window-brand"><img src="./assets/mark.svg" width="24" height="24" alt="">tros</span></div>
+          <div class="view cores">
+            <div class="view-heading"><h3>Auto-Core</h3><span class="mono">01 / 03</span></div>
+            <p data-ru="Выберите протокол или способ балансировки">Choose a protocol or a balancing strategy</p>
+            <div class="selector">
+              <div class="choices" role="group" aria-label="Profile setting" data-ru="Настройка профиля">
+                <button type="button" data-choice="xray" aria-pressed="true">REALITY</button>
+                <button type="button" data-choice="amnezia" aria-pressed="false">AmneziaWG</button>
+                <button type="button" data-choice="sing" aria-pressed="false">Hysteria2</button>
+                <button type="button" data-choice="mihomo" aria-pressed="false">Spread</button>
+              </div>
+              <svg class="paths" viewBox="0 0 180 240" preserveAspectRatio="none" aria-hidden="true">
+                <path id="path-xray" d="M0 30C80 30 100 90 180 90"/>
+                <path id="path-amnezia" d="M0 90C96 90 84 210 180 210"/>
+                <path id="path-sing" d="M0 150C96 150 84 30 180 30"/>
+                <path id="path-mihomo" d="M0 210C80 210 100 150 180 150"/>
+                <use data-flow="xray" class="selected" href="#path-xray"/>
+                <use data-flow="amnezia" href="#path-amnezia"/>
+                <use data-flow="sing" href="#path-sing"/>
+                <use data-flow="mihomo" href="#path-mihomo"/>
+              </svg>
+              <div class="results">
+                <span data-result="sing"><svg aria-hidden="true"><use href="#sing"/></svg>sing-box</span>
+                <span data-result="xray" class="selected"><svg aria-hidden="true"><use href="#xray"/></svg>Xray-core</span>
+                <span data-result="mihomo"><svg aria-hidden="true"><use href="#mihomo"/></svg>Mihomo</span>
+                <span data-result="amnezia"><svg aria-hidden="true"><use href="#amnezia"/></svg>AmneziaWG</span>
+              </div>
+            </div>
+            <output class="sr" id="chosen" aria-live="polite">REALITY → Xray-core</output>
+          </div>
+        </div>
+      </section>
+      <section class="chapter" aria-labelledby="title-route">
+        <div class="story" id="multi-hop">
+          <p class="eyebrow mono"><span>02</span> Multi-Hop</p>
+          <h2 id="title-route" data-ru="Маршрут через три сервера">A route through three servers</h2>
+          <p data-ru="Объедините в один маршрут до трёх своих серверов. Перед основным сервером можно добавить входной узел, а после него - выходной.">Build a route through up to three of your own servers. You can add an entry node before the main server and an exit node after it.</p>
+          <p data-ru="Auto Select выберет из вашей конфигурации самый быстрый или самый стабильный сервер. С Zero-Drop можно сменить узел без разрыва соединения.">Auto Select can choose the fastest or most stable server in your configuration. Zero-Drop lets you switch nodes without interrupting the connection.</p>
+        </div>
+        <div class="screen" data-scene="1">
+          <div class="window-head"><span class="window-brand"><img src="./assets/mark.svg" width="24" height="24" alt="">tros</span></div>
+          <div class="view route">
+            <div class="view-heading"><h3>Multi-Hop</h3><span class="mono">02 / 03</span></div>
+            <p data-ru="Включайте и отключайте узлы маршрута">Add or remove an entry or exit server</p>
+            <div class="chain">
+              <div class="wire" aria-hidden="true"><div class="signal"></div></div>
+              <svg class="route-branch" width="40" height="80" viewBox="0 0 40 80" aria-hidden="true"><path d="M32 0C32 20 2 14 2 40S32 60 32 80"/></svg>
+              <div class="hop"><span class="socket"><svg class="icon" aria-hidden="true"><use href="#i-pc"/></svg></span><span data-ru="Приложение">Application</span><span class="mono" data-ru="Этот ПК">This PC</span></div>
+              <button type="button" class="hop" aria-pressed="true"><span class="socket"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg></span><span data-ru="Входной узел">Entry server</span><span class="switch"></span></button>
+              <div class="hop"><span class="socket"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg></span><span data-ru="Основной сервер">Main server</span><span class="mono">VLESS</span></div>
+              <button type="button" class="hop" aria-pressed="true"><span class="socket"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg></span><span data-ru="Выходной узел">Exit server</span><span class="switch"></span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="chapter" aria-labelledby="title-security">
+        <div class="story" id="security">
+          <p class="eyebrow mono"><span>03</span> Kill Switch</p>
+          <h2 id="title-security" data-ru="Если туннель оборвётся">If the tunnel drops</h2>
+          <p data-ru="Kill Switch пропускает трафик IPv4 и IPv6 только через туннель. Фильтры Windows Filtering Platform (WFP) работают с AmneziaWG и не зависят от брандмауэра Windows.">Kill Switch uses the Windows Filtering Platform (WFP) to keep IPv4 and IPv6 traffic inside the tunnel. It works with AmneziaWG and runs independently of Windows Firewall.</p>
+          <p data-ru="Чтобы отключить защиту, удерживайте кнопку 1,5 секунды. После сбоя или перезагрузки ПК Windows завершает динамический сеанс WFP и снимает фильтры.">To turn off protection, hold the button for 1.5 seconds. After a crash or restart, Windows closes the dynamic WFP session and removes its filters.</p>
+        </div>
+        <div class="screen" data-scene="2">
+          <div class="window-head"><span class="window-brand"><img src="./assets/mark.svg" width="24" height="24" alt="">tros</span></div>
+          <div class="view guard">
+            <div class="view-heading"><h3>Kill Switch</h3><span class="mono">03 / 03</span></div>
+            <p data-ru="Пример не влияет на ваше подключение">This example won’t affect your internet connection</p>
+            <div class="guard-center">
+              <div class="lock-drawing" aria-hidden="true">
+                <svg viewBox="0 0 240 112" fill="none">
+                  <path class="shackle" d="M98 54V34a22 22 0 0 1 44 0V54" stroke-width="8"/>
+                  <path d="M0 74h84m72 0h84" stroke-dasharray="3 4"/>
+                  <rect x="83" y="45" width="74" height="58" rx="12" fill="currentColor" stroke="none"/>
+                  <path d="M120 72v10" stroke="#1b1b1b" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="120" cy="70" r="6" fill="#1b1b1b" stroke="none"/>
+                </svg>
+              </div>
+              <div class="guard-state" role="status">
+                <span data-ru="Трафик идёт только через туннель">Traffic stays inside the tunnel</span>
+                <span hidden data-ru="Kill Switch отключён">Kill Switch is off</span>
+              </div>
+              <button type="button" id="hold" aria-pressed="true" aria-describedby="hold-hint">
+                <span class="hold-fill" aria-hidden="true"></span>
+                <svg class="icon" aria-hidden="true"><use href="#i-power"/></svg>
+                <span data-ru="Удерживайте 1,5 с для отключения">Hold for 1.5 s to turn off</span>
+                <span hidden data-ru="Включить Kill Switch">Turn on Kill Switch</span>
+              </button>
+              <span class="sr" id="hold-hint" data-ru="Удерживайте кнопку, пробел или Enter в течение 1,5 секунды.">Hold the button, Space or Enter for 1.5 seconds.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <section class="reference shell" id="features" aria-labelledby="features-title">
+      <h2 id="features-title" data-ru="Возможности">Features</h2>
+      <div class="rows">
+        <details id="protocols">
+          <summary data-ru="Протоколы и импорт конфигураций">Protocols and configuration import</summary>
+          <p data-ru="Загрузите настройки своего сервера по ссылке, через QR-код или из файла конфигурации. Для VLESS доступны REALITY, XTLS-Vision, XHTTP с XMUX и VLESS Encryption. Для Hysteria2 - Salamander и смена портов.">Import your server settings from a link, QR code or raw configuration file. VLESS supports REALITY, XTLS-Vision, XHTTP with XMUX and VLESS Encryption. Hysteria2 supports Salamander and port hopping.</p>
+          <p data-ru="Клиент также поддерживает VMess, Trojan, Shadowsocks с SIP003, TUIC, WireGuard, AmneziaWG 1.0 и 2.0, SSH, SOCKS4, SOCKS5, HTTP и HTTPS.">You can also use VMess, Trojan, Shadowsocks with SIP003, TUIC, WireGuard, AmneziaWG 1.0 and 2.0, SSH, SOCKS4, SOCKS5, HTTP and HTTPS.</p>
+        </details>
+        <details id="auto-select">
+          <summary data-ru="Выбор сервера и балансировка">Server selection and load balancing</summary>
+          <p data-ru="В Auto Select шесть стратегий выбора сервера. Например, можно использовать самый быстрый, самый стабильный или первый доступный узел. В режиме Spread ядро Mihomo (Clash.Meta) распределяет подключения между узлами.">Auto Select offers six strategies for choosing among your servers. For example, it can pick the fastest, most stable or first available node. Spread uses Mihomo (Clash.Meta) to distribute connections across nodes.</p>
+          <p data-ru="При смене сервера Zero-Drop сохраняет текущее соединение.">Zero-Drop keeps the connection open when you switch servers.</p>
+        </details>
+        <details id="profiles">
+          <summary data-ru="Шифрованные профили">Encrypted profiles</summary>
+          <p data-ru="В формате tros-enc:v1 профиль шифруется для конкретного ПК. Для обмена ключами используется X25519. Клиент скрывает ключи и адреса серверов в интерфейсе. Данные на устройстве защищает Windows DPAPI.">A tros-enc:v1 profile uses end-to-end encryption tied to a specific PC. X25519 handles key exchange. The client hides keys and server addresses, and Windows DPAPI protects the data stored on your device.</p>
+        </details>
+        <details id="routing">
+          <summary data-ru="DNS и раздельное туннелирование">DNS and split tunneling</summary>
+          <p data-ru="Выберите, какой трафик направлять через туннель, а какой - напрямую. Задайте правила по имени .exe-файла, домену или IP-адресу. Меняйте приоритет правил перетаскиванием и подключайте базы .srs, geoip.dat и geosite.dat.">Choose which connections use the tunnel and which go directly to their destination. Match by executable (.exe), domain or IP address. Drag rules to change their priority, or load .srs, geoip.dat and geosite.dat databases.</p>
+          <p data-ru="Для DNS доступны Fake-IP, DoH, DoT, DoQ, HTTP/3 и IP-bootstrap. Отдельно можно отключить QUIC и настроить IPv6.">DNS settings include Fake-IP, DoH, DoT, DoQ, HTTP/3 and IP bootstrap. You can also disable QUIC and configure IPv6.</p>
+        </details>
+        <details id="transport">
+          <summary data-ru="Тонкая настройка транспорта">Transport settings</summary>
+          <p data-ru="Подберите параметры транспорта под конфигурацию сервера. Доступны фрагментация TCP и TLS, Mixed SNI Case, ECH, uTLS и SChannel. Для h2mux и smux можно включить дополнение пакетов (padding).">Match the transport settings to your server. Options include TCP and TLS fragmentation, Mixed SNI Case, ECH, uTLS and SChannel. Both h2mux and smux support padding.</p>
+        </details>
+        <details id="modes">
+          <summary data-ru="Сетевые режимы и локальный шлюз">Network modes and local gateway</summary>
+          <p data-ru="В режиме TUN клиент управляет маршрутами для всего ПК без повторных запросов UAC. Системный прокси работает с приложениями, которые используют настройки прокси Windows.">In TUN mode, tros routes traffic for the entire PC without repeated UAC prompts. System proxy mode applies to applications that use the Windows proxy settings.</p>
+          <p data-ru="Используйте ПК как локальный шлюз для других устройств в сети Wi-Fi или LAN. Доступ к шлюзу можно защитить паролем.">Use your PC as a local gateway for other devices on your Wi-Fi or wired network. You can restrict access with a password.</p>
+        </details>
+        <details id="diagnostics">
+          <summary data-ru="Диагностика и проверка утечек">Diagnostics and leak checks</summary>
+          <p data-ru="Измерьте скорость соединения и оцените нагрузку в мониторе трафика. Leak Check проверяет IPv4, IPv6, DNS и брандмауэр. Для разбора неполадок доступен безопасный экспорт журналов.">Measure connection speed and monitor traffic. Leak Check tests IPv4, IPv6, DNS and firewall settings. You can safely export logs for troubleshooting.</p>
+        </details>
+        <details id="hardening">
+          <summary data-ru="Архитектура и защита клиента">Architecture and security</summary>
+          <p data-ru="Клиент на Flutter передаёт операции, для которых нужны повышенные права, системной службе tros-service на Go. Kill Switch использует Win32 WFP API через fwpuclnt.dll и собственный подуровень фильтрации для IPv4 и IPv6.">The Flutter client delegates privileged operations to tros-service, a native Windows service written in Go. Kill Switch uses the Win32 WFP API through fwpuclnt.dll with its own sublayer for IPv4 and IPv6.</p>
+          <p data-ru="Локальный Clash API использует 256-битный сессионный секрет. Служба проверяет контрольные суммы SHA-256 и запускает ядра только из каталога, где права на запись по NTFS ACL есть лишь у администраторов. Клиент защищён от инъекций в YAML и INI и от Zip Slip.">The local Clash API uses a 256-bit session secret. The service verifies SHA-256 checksums and runs cores only from a directory where NTFS permissions restrict write access to administrators. It also guards against YAML and INI injection and Zip Slip.</p>
+        </details>
+      </div>
+    </section>
+    <section class="reference shell" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-ru="Частые вопросы">FAQ</h2>
+      <div class="rows">
+        <details>
+          <summary data-ru="В tros есть серверы или подписки?">Does tros include servers or subscriptions?</summary>
+          <p data-ru="tros - это только локальный клиент с открытым исходным кодом для разработчиков и системных администраторов. В нём нет встроенных серверов, подписок и коммерческих узлов. Для подключения вы используете только собственные конфигурации и серверы.">tros is an open-source local client for developers and system administrators. The package includes only the client, with no built-in servers, subscriptions or commercial nodes. You connect to your own servers using your own configurations.</p>
+        </details>
+        <details>
+          <summary data-ru="Как подключиться к своему серверу?">How do I connect to my server?</summary>
+          <p data-ru="Установите tros на Windows x64 и импортируйте свой профиль из файла, по ссылке или через QR-код. Auto-Core выберет для подключения sing-box, Xray-core, Mihomo (Clash.Meta) или нативный драйвер AmneziaWG.">Install tros on Windows x64 and import your configuration from a file, link or QR code. Auto-Core selects sing-box, Xray-core, Mihomo (Clash.Meta) or the native AmneziaWG driver for the profile.</p>
+        </details>
+        <details>
+          <summary data-ru="Чем Auto-Core отличается от Auto Select?">How are Auto-Core and Auto Select different?</summary>
+          <p data-ru="Auto-Core подбирает ядро для протокола из профиля. Auto Select выбирает один из ваших серверов по заданной стратегии.">Auto-Core chooses the core that handles your protocol. Auto Select chooses one of your servers using the strategy you specify.</p>
+        </details>
+        <details>
+          <summary data-ru="Можно ли перенести профиль на другой ПК?">Can I use a protected profile on another PC?</summary>
+          <p data-ru="Профиль tros-enc:v1 привязан к конкретному ПК. Чтобы использовать те же настройки на другом компьютере, зашифруйте для него новый профиль.">A tros-enc:v1 profile is tied to one PC. To use the same settings on another computer, encrypt a new profile for that device.</p>
+        </details>
+      </div>
+    </section>
+    <section id="download" class="outro">
+      <div class="shell call">
+        <h2 data-ru="tros для Windows">tros for Windows</h2>
+        <a class="button download" href="https://github.com/tros-run/tros/releases/latest" aria-label="Download for Windows x64" data-ru="Скачать для Windows x64">
+          <svg class="os" aria-hidden="true"><use href="#windows"/></svg><span data-ru="Скачать для Windows x64">Download for Windows x64</span>
+        </a>
+      </div>
+      <canvas id="loop" width="1600" height="424" aria-hidden="true"></canvas>
+    </section>
+  </main>
+  <footer>
+    <div class="shell footer">
+      <a class="brand" href="#top" aria-label="tros"><img src="./assets/mark.svg" width="40" height="40" alt="">tros</a>
+      <div class="docs">
+        <h3 data-ru="Документация">Documentation</h3>
+        <!-- Replace the local section anchors when the documentation site goes live. -->
+        <a href="#protocols" data-ru="Импорт профилей">Import profiles</a>
+        <a href="#routing" data-ru="Маршрутизация">Routing</a>
+        <a href="#diagnostics" data-ru="Диагностика">Diagnostics</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
